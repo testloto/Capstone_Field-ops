@@ -75,6 +75,7 @@ pnpm install
 ```
 
 If pnpm reports `ERR_PNPM_IGNORED_BUILDS` (a dependency's install script was skipped), review and approve it:
+
 ```
 pnpm approve-builds
 ```
@@ -103,11 +104,13 @@ pnpm preview       # preview the production build locally
 ## Linting
 
 Run lint across every package in the workspace from the repo root:
+
 ```
 pnpm lint
 ```
 
 Or target a single package:
+
 ```
 pnpm --filter mobile lint
 pnpm --filter web lint
@@ -126,6 +129,7 @@ pnpm init
 ```
 
 Create `pnpm-workspace.yaml`:
+
 ```yaml
 packages:
   - apps/*
@@ -133,6 +137,7 @@ packages:
 ```
 
 Pin the package manager in `package.json` so `npm`/`npx` can't be used by mistake:
+
 ```json
 "devEngines": {
   "packageManager": { "name": "pnpm", "version": "^11.13.1", "onFail": "download" }
@@ -157,13 +162,16 @@ pnpm dlx create-expo-app mobile
 ```
 
 Expo's template ships a few extras worth removing for a clean, non-AI-tool-branded repo:
+
 ```
 cd mobile
 rm -rf .git .claude CLAUDE.md AGENTS.md
 ```
+
 (`create-expo-app` initializes its **own** git repo inside the new folder — always delete it in a monorepo, otherwise the parent repo treats the app as a submodule/gitlink instead of tracking its files directly.)
 
 Add shared runtime deps to match the web app:
+
 ```
 pnpm add @tanstack/react-query axios zod
 ```
@@ -180,6 +188,7 @@ pnpm add axios zod
 ### 5. Install everything
 
 From the workspace root:
+
 ```
 pnpm install
 ```
@@ -187,25 +196,31 @@ pnpm install
 ### 6. Set up linting for every package
 
 Root:
+
 ```
 pnpm add -Dw eslint @eslint/js typescript typescript-eslint globals prettier
 ```
 
 > ⚠️ **Pin `typescript` explicitly** — do not let it resolve to the newest major version. `typescript-eslint@8.x` is built against the classic TypeScript compiler API and crashes (`Cannot read properties of undefined (reading 'Cjs')`) against TypeScript 7's native compiler. Pin it to match the apps:
+>
 > ```
 > pnpm add -Dw typescript@~6.0.3
 > ```
 
 Mobile — Expo's CLI configures ESLint automatically on first run:
+
 ```
 pnpm --filter mobile lint
 ```
 
 Core — add ESLint manually (no framework CLI to do it for you):
+
 ```
 pnpm --filter core add -D eslint @eslint/js typescript-eslint globals
 ```
+
 then add `packages/core/eslint.config.js`:
+
 ```js
 import js from '@eslint/js';
 import globals from 'globals';
@@ -225,6 +240,7 @@ export default tseslint.config(
 ```
 
 Add a `lint` script to `packages/core/package.json` and to the workspace root:
+
 ```json
 // packages/core/package.json
 "scripts": { "lint": "eslint ." }
@@ -236,6 +252,7 @@ Add a `lint` script to `packages/core/package.json` and to the workspace root:
 ### 7. Add a root `.gitignore`
 
 Cover dependencies, build output, and platform/editor noise workspace-wide:
+
 ```gitignore
 node_modules/
 dist/
@@ -268,6 +285,7 @@ git commit -m "Initial commit"
 ```
 
 Create an **empty** repo on GitHub (no README/.gitignore/license), then:
+
 ```
 git remote add origin https://github.com/<your-username>/<repo-name>.git
 git push -u origin master
@@ -289,6 +307,7 @@ You ran `pnpm add <pkg>` from the workspace root without specifying a target pac
 
 **`ERR_PNPM_IGNORED_BUILDS`**
 A dependency's install/build script was skipped for supply-chain safety. Review and approve it with:
+
 ```
 pnpm approve-builds
 ```
