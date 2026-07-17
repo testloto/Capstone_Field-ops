@@ -9,11 +9,11 @@ Repository: https://github.com/testloto/Capstone_Field-ops
 - **Package manager:** pnpm workspaces (monorepo)
 - **Mobile:** Expo (React Native), TypeScript, `expo-router`
 - **Web:** Vite, React, TypeScript
-- **Shared code:** `packages/core` — common types/utils/validators (`axios`, `zod`)
+- **Shared code:** `packages/core` — common types/utils/validators/mock API (`zod`)
 - **Linting:** ESLint (flat config) in every package
 - **Formatting:** Prettier, run from the workspace root
 - **Type-checking:** `tsc --noEmit` in every package, run from the workspace root
-- **Data fetching:** TanStack Query + Axios (mobile and web)
+- **Data fetching:** TanStack Query (web)
 - **Validation:** Zod
 
 ## Project structure
@@ -184,7 +184,7 @@ Pin the package manager in `package.json` so `npm`/`npx` can't be used by mistak
 mkdir apps
 pnpm create vite@latest apps/web -- --template react-ts
 cd apps/web
-pnpm add @tanstack/react-query axios react-router-dom zod
+pnpm add @tanstack/react-query react-router-dom zod
 pnpm add -D eslint-plugin-react-hooks eslint-plugin-react-refresh
 ```
 
@@ -207,7 +207,7 @@ rm -rf .git .claude CLAUDE.md AGENTS.md
 Add shared runtime deps to match the web app:
 
 ```
-pnpm add @tanstack/react-query axios zod
+pnpm add @tanstack/react-query zod
 ```
 
 ### 4. Create the shared core package
@@ -216,7 +216,7 @@ pnpm add @tanstack/react-query axios zod
 mkdir -p packages/core/src/{api,auth,types,utils,validators}
 cd packages/core
 pnpm init
-pnpm add axios zod
+pnpm add zod
 ```
 
 ### 5. Install everything
