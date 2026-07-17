@@ -11,6 +11,8 @@ Repository: https://github.com/testloto/Capstone_Field-ops
 - **Web:** Vite, React, TypeScript
 - **Shared code:** `packages/core` — common types/utils/validators (`axios`, `zod`)
 - **Linting:** ESLint (flat config) in every package
+- **Formatting:** Prettier, run from the workspace root
+- **Type-checking:** `tsc --noEmit` in every package, run from the workspace root
 - **Data fetching:** TanStack Query + Axios (mobile and web)
 - **Validation:** Zod
 
@@ -115,6 +117,38 @@ Or target a single package:
 pnpm --filter mobile lint
 pnpm --filter web lint
 pnpm --filter core lint
+```
+
+## Formatting
+
+Prettier is configured at the workspace root (`.prettierrc`, `.prettierignore`) and covers every package — there's no per-package Prettier setup.
+
+Check formatting without writing changes:
+
+```
+pnpm format:check
+```
+
+Auto-fix formatting across the whole repo:
+
+```
+pnpm format
+```
+
+## Type-checking
+
+Run `tsc --noEmit` across every package in the workspace from the repo root:
+
+```
+pnpm typecheck
+```
+
+Or target a single package:
+
+```
+pnpm --filter mobile typecheck
+pnpm --filter web typecheck
+pnpm --filter core typecheck
 ```
 
 ## Building this monorepo from scratch
@@ -293,9 +327,9 @@ git push -u origin master
 
 ## Known gaps (not yet configured)
 
-- **Format:** `prettier` is a root `devDependency` but there's no `.prettierrc`/`prettier.config.*` or `format` script yet.
-- **Type-check:** no root script runs `tsc --noEmit` across all workspace packages — each app only type-checks as part of its own build.
 - **CI:** no `.github/workflows/` — lint/format/type-check don't run automatically on push or PR yet.
+- **Storybook:** not set up — no shared component-library/design-system tooling yet.
+- **E2E testing:** Playwright is installed for `web`, but there's no Detox setup for `mobile` yet.
 
 ## Troubleshooting
 

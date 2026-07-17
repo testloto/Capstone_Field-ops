@@ -1,0 +1,53 @@
+.customer-edit-back {
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 20px;
+
+  &:hover {
+    color: var(--text-h);
+  }
+}
+
+.customer-edit-status {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.customer-edit-status--error {
+  color: var(--danger);
+}
+
+.customer-edit-card {
+  max-width: 420px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.customer-edit-title {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.customer-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.customer-edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+
+  .auth-submit {
+    flex: 1;
+  }
+}

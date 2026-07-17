@@ -334,6 +334,9 @@ importers:
       axios:
         specifier: ^1.18.1
         version: 1.18.1
+      core:
+        specifier: workspace:*
+        version: link:../../packages/core
       react:
         specifier: ^19.2.7
         version: 19.2.7

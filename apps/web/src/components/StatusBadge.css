@@ -1,0 +1,23 @@
+.status-badge {
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.status-badge--active {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.status-badge--inactive {
+  color: var(--text);
+  background: var(--code-bg);
+}
+
+.status-badge--suspended {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
